@@ -349,16 +349,19 @@ export default function NaksExperience() {
     <main className="min-h-screen overflow-hidden bg-matte text-warm">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-champagne/15 bg-black/35 px-5 py-5 backdrop-blur-xl sm:px-8 lg:px-14">
         <nav className="mx-auto flex max-w-[92rem] items-center justify-between gap-6">
-          <a href="#" className="flex items-center gap-3 text-lg font-semibold tracking-[0.22em] text-warm">
+          <a href="#" className="brand-lockup">
             <Image
-              src="/naks/logo.jpg"
+              src="/naks/logo-wordmark.jpg"
               alt="NAKS Home Services"
-              width={72}
-              height={72}
+              width={144}
+              height={134}
               className="brand-mark"
               priority
             />
-            <span className="sr-only">NAKS Property Services</span>
+            <span aria-hidden>
+              <strong>NAKS</strong>
+              <small>Property Services</small>
+            </span>
           </a>
           <div className="hidden items-center gap-8 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-stone-200 lg:flex">
             {navItems.map((item) => (
