@@ -8,19 +8,24 @@ import Lenis from "lenis";
 import { useForm, useWatch } from "react-hook-form";
 import {
   ArrowRight,
+  Award,
+  BadgeCheck,
   Building2,
   Check,
   ChevronLeft,
   ChevronRight,
+  ClipboardCheck,
+  Crown,
   Droplets,
-  Gem,
+  Handshake,
   MapPin,
+  Play,
+  ShieldCheck,
   Sparkles,
   Trees,
   Upload,
   X,
 } from "lucide-react";
-import * as THREE from "three";
 
 type PortfolioItem = {
   title: string;
@@ -40,40 +45,16 @@ type QuoteForm = {
   communication: string;
 };
 
-const navItems = ["Standard", "Services", "Portfolio", "Experience", "Quote"];
+const navItems = [
+  { label: "Home", href: "#" },
+  { label: "Services", href: "#Services" },
+  { label: "Our Work", href: "#Portfolio" },
+  { label: "Process", href: "#Experience" },
+  { label: "Service Areas", href: "#Areas" },
+  { label: "Contact", href: "#Quote" },
+];
 
 const heroImage = "/naks/wooded-estate-lighting.jpg";
-
-const services = [
-  {
-    label: "Holiday Lighting",
-    kicker: "Flagship seasonal design",
-    title: "Rooflines, trees, and landscape edges composed from every angle.",
-    copy: "The aerial installation shown here highlights the NAKS holiday lighting approach: clean roofline runs, balanced color, wrapped trees, defined walkways, design consultation, installation, maintenance, removal, and organized storage.",
-    image: "/naks/drone-roofline-estate.jpg",
-  },
-  {
-    label: "Window Care",
-    kicker: "Window cleaning programs",
-    title: "Clear windows, recurring care, and offers homeowners can understand quickly.",
-    copy: "The campaign artwork reflects a practical NAKS promise: interior and exterior window cleaning, exterior-only maintenance, hard water removal, skylights, multi-story homes, storefronts, and scheduled glass care programs.",
-    image: "/naks/window-cleaning-offer.jpg",
-  },
-  {
-    label: "Window Tinting",
-    kicker: "Privacy and comfort glass",
-    title: "Window tinting and privacy glass, added under the same NAKS standard.",
-    copy: "The brand card represents the full NAKS glass division: residential and commercial window tinting, privacy glass tinting, glare reduction, heat control, UV protection, decorative films, and discreet storefront or office privacy solutions.",
-    image: "/naks/logo.jpg",
-  },
-  {
-    label: "Exterior Cleaning",
-    kicker: "Outdoor surface care",
-    title: "Visible before-and-after cleaning for patios, walks, and exterior spaces.",
-    copy: "This before-and-after image supports pressure washing, patio cleaning, walkway cleaning, porch cleaning, exterior surface care, gutter cleaning, downspout clearing, drainage checks, and recurring seasonal maintenance.",
-    image: "/naks/exterior-cleaning-before-after.jpg",
-  },
-];
 
 const portfolio: PortfolioItem[] = [
   {
@@ -118,65 +99,42 @@ const portfolio: PortfolioItem[] = [
   },
 ];
 
-const steps = ["Consultation", "Custom Plan", "Professional Service", "Quality Inspection", "Ongoing Care"];
+const trustItems = [
+  { label: "White-glove service", Icon: Crown },
+  { label: "Fully insured", Icon: ShieldCheck },
+  { label: "Attention to every detail", Icon: BadgeCheck },
+  { label: "Year-round care", Icon: ClipboardCheck },
+  { label: "Trusted by East Texas", Icon: Handshake },
+];
+
+const processSteps = [
+  ["Consultation", "We learn your vision and evaluate the property."],
+  ["Custom Design", "A tailored plan is built around the home, season, and scope."],
+  ["Professional Installation", "Crews install with precision, care, and clean lines."],
+  ["Maintenance", "We keep displays and scheduled services looking right."],
+  ["Removal", "Holiday installs are removed safely and efficiently."],
+  ["Storage", "Lighting is organized for the next season."],
+];
+
+const serviceTiles = [
+  {
+    label: "Window Care",
+    title: "Clear glass inside and out.",
+    image: "/naks/window-cleaning-offer.jpg",
+  },
+  {
+    label: "Gutter Care",
+    title: "Protect drainage. Preserve the property.",
+    image: "/naks/exterior-cleaning-before-after.jpg",
+  },
+  {
+    label: "Tinting",
+    title: "Privacy glass and comfort films.",
+    image: "/naks/brand-card.jpg",
+  },
+];
+
 const cities = ["Tyler", "Longview", "Lindale", "Whitehouse", "Bullard", "Jacksonville"];
-
-function AmbientCanvas() {
-  const mountRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const mount = mountRef.current;
-    if (!mount) return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 4;
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mount.appendChild(renderer.domElement);
-
-    const geometry = new THREE.IcosahedronGeometry(1.3, 4);
-    const material = new THREE.MeshBasicMaterial({
-      color: 0xc7a45d,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    scene.add(mesh);
-
-    const resize = () => {
-      const width = mount.clientWidth || 1;
-      const height = mount.clientHeight || 1;
-      renderer.setSize(width, height);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    };
-
-    let frame = 0;
-    const animate = () => {
-      mesh.rotation.x += 0.0016;
-      mesh.rotation.y += 0.0022;
-      renderer.render(scene, camera);
-      frame = requestAnimationFrame(animate);
-    };
-
-    resize();
-    animate();
-    window.addEventListener("resize", resize);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      renderer.dispose();
-      geometry.dispose();
-      material.dispose();
-      mount.replaceChildren();
-    };
-  }, []);
-
-  return <div ref={mountRef} className="pointer-events-none absolute inset-0 opacity-80" aria-hidden />;
-}
 
 function ConciergeQuote() {
   const [step, setStep] = useState(0);
@@ -389,9 +347,9 @@ export default function NaksExperience() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-matte text-warm">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/45 px-5 py-4 backdrop-blur-xl sm:px-8 lg:px-14">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-          <a href="#" className="text-lg font-semibold tracking-[0.36em] text-warm">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-champagne/15 bg-black/35 px-5 py-5 backdrop-blur-xl sm:px-8 lg:px-14">
+        <nav className="mx-auto flex max-w-[92rem] items-center justify-between gap-6">
+          <a href="#" className="flex items-center gap-3 text-lg font-semibold tracking-[0.22em] text-warm">
             <Image
               src="/naks/logo.jpg"
               alt="NAKS Home Services"
@@ -402,14 +360,14 @@ export default function NaksExperience() {
             />
             <span className="sr-only">NAKS Property Services</span>
           </a>
-          <div className="hidden items-center gap-7 text-sm text-stone-300 md:flex">
+          <div className="hidden items-center gap-8 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-stone-200 lg:flex">
             {navItems.map((item) => (
-              <a key={item} href={`#${item}`} className="transition hover:text-champagne">
-                {item}
+              <a key={item.label} href={item.href} className="nav-link transition hover:text-champagne">
+                {item.label}
               </a>
             ))}
           </div>
-          <a href="#Quote" className="hidden rounded-full border border-champagne/50 px-5 py-2 text-sm text-champagne transition hover:bg-champagne hover:text-black sm:inline-flex">
+          <a href="#Quote" className="hidden border border-champagne/70 px-6 py-3 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-champagne transition hover:bg-champagne hover:text-black sm:inline-flex">
             Request Consultation
           </a>
         </nav>
@@ -418,16 +376,15 @@ export default function NaksExperience() {
       <section ref={heroRef} className="relative min-h-screen overflow-hidden px-5 sm:px-8 lg:px-14">
         <motion.div
           style={{ y: heroY, opacity: heroOpacity, backgroundImage: `url(${heroImage})` }}
-          className="absolute inset-0 scale-105 bg-cover bg-center"
+          className="absolute inset-0 scale-105 bg-cover bg-center lg:bg-[center_42%]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,4,0.96),rgba(5,5,4,0.58),rgba(5,5,4,0.18)),linear-gradient(0deg,rgba(5,5,4,1),rgba(5,5,4,0.1)_42%,rgba(5,5,4,0.78))]" />
-        <AmbientCanvas />
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-end pb-20 pt-36">
-          <p className="reveal-line eyebrow">Elevating Exceptional Properties</p>
-          <h1 className="reveal-line mt-6 max-w-5xl text-5xl font-medium leading-[0.98] tracking-normal text-warm sm:text-7xl lg:text-8xl">
-            Luxury Exterior Care, Designed to Be Remembered.
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,4,0.95),rgba(5,5,4,0.58)_42%,rgba(5,5,4,0.12)),linear-gradient(0deg,rgba(5,5,4,0.98),rgba(5,5,4,0.12)_48%,rgba(5,5,4,0.78))]" />
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-[92rem] flex-col justify-center pb-20 pt-36">
+          <p className="reveal-line eyebrow">Luxury Exterior Care</p>
+          <h1 className="reveal-line hero-title mt-6 max-w-5xl text-6xl font-medium uppercase leading-[0.86] text-warm sm:text-8xl lg:text-[8.8rem]">
+            Designed to Be <span>Remembered.</span>
           </h1>
-          <p className="reveal-line mt-7 max-w-2xl text-lg leading-8 text-stone-200 sm:text-xl">
+          <p className="reveal-line mt-8 max-w-xl text-base leading-8 text-stone-100 sm:text-lg">
             From roofline holiday lighting and tree wraps to window cleaning, pressure washing, gutter care, and privacy glass tinting, NAKS helps East Texas properties look cared for year-round.
           </p>
           <div className="reveal-line mt-10 flex flex-col gap-4 sm:flex-row">
@@ -438,59 +395,85 @@ export default function NaksExperience() {
               Explore Our Work
             </a>
           </div>
+          <div className="absolute bottom-8 right-0 hidden items-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-stone-200 lg:flex">
+            <span className="grid size-14 place-items-center rounded-full border border-champagne/70 text-champagne">
+              <Play size={18} fill="currentColor" />
+            </span>
+            Play Reel
+          </div>
         </div>
       </section>
 
-      <section id="Standard" className="bg-matte px-5 py-24 sm:px-8 lg:px-14">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <p className="eyebrow">The NAKS Standard</p>
-            <h2 className="mt-5 text-4xl font-medium text-warm sm:text-6xl">
-              The difference is felt before the work begins.
-            </h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              ["Detail", "Every line, reflection, fixture, and finish is handled with exacting care."],
-              ["Respect", "Crews arrive prepared, protect the property, and leave the setting composed."],
-              ["Reliability", "Scheduling, communication, and maintenance are managed with concierge discipline."],
-              ["Relationship", "NAKS is built for long-term exterior care, not one-off transactions."],
-            ].map(([title, copy]) => (
-              <motion.article whileHover={{ y: -6 }} key={title} className="lux-card">
-                <Gem className="text-champagne" size={22} />
-                <h3 className="mt-7 text-2xl font-medium text-warm">{title}</h3>
-                <p className="mt-4 leading-7 text-stone-300">{copy}</p>
+      <section id="Standard" className="border-y border-champagne/18 bg-[#080806] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto grid max-w-[92rem] gap-0 sm:grid-cols-2 lg:grid-cols-5">
+          {trustItems.map(({ label, Icon }) => (
+            <div key={label} className="trust-item">
+              <Icon size={28} />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="Experience" className="process-band px-5 py-24 sm:px-8 lg:px-14">
+        <div className="mx-auto max-w-[92rem] text-center">
+          <p className="eyebrow">The NAKS Experience</p>
+          <h2 className="section-title mx-auto mt-4 max-w-4xl text-4xl uppercase leading-tight text-warm sm:text-6xl">
+            A refined process for exceptional properties.
+          </h2>
+          <div className="process-line mt-16 grid gap-7 md:grid-cols-3 xl:grid-cols-6">
+            {processSteps.map(([step, copy], index) => (
+              <motion.article
+                key={step}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.06 }}
+                className="process-step"
+              >
+                <span>0{index + 1}</span>
+                <Award size={26} />
+                <h3>{step}</h3>
+                <p>{copy}</p>
               </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="Services" className="bg-[#0d0d0b]">
-        {services.map((service, index) => (
-          <section key={service.label} className="service-panel">
-            <div className={`mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-120px" }}
-                transition={{ duration: 0.7 }}
-              >
-                <p className="eyebrow">{service.kicker}</p>
-                <h2 className="mt-5 text-4xl font-medium text-warm sm:text-6xl">{service.title}</h2>
-                <p className="mt-6 max-w-xl text-lg leading-8 text-stone-300">{service.copy}</p>
-              </motion.div>
-              <motion.div
-                initial={{ clipPath: "inset(14% 0% 14% 0%)", opacity: 0.5 }}
-                whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="image-frame"
-                style={{ backgroundImage: `url(${service.image})` }}
-              />
-            </div>
-          </section>
-        ))}
+      <section id="Services" className="bg-matte">
+        <div className="grid min-h-[44rem] border-y border-champagne/15 lg:grid-cols-[1.28fr_0.92fr]">
+          <div className="feature-media" style={{ backgroundImage: "url(/naks/modern-roofline-close.jpg)" }}>
+            <button className="feature-play" aria-label="Play holiday lighting reel">
+              <Play size={30} fill="currentColor" />
+            </button>
+            <p>Custom designed. Professionally installed.</p>
+          </div>
+          <div className="flex flex-col justify-center px-5 py-16 sm:px-10 lg:px-16">
+            <p className="eyebrow">Holiday Lighting</p>
+            <h2 className="section-title mt-5 max-w-xl text-5xl uppercase leading-none text-warm sm:text-6xl">
+              Not just lights. A masterpiece.
+            </h2>
+            <p className="mt-7 max-w-lg text-base leading-8 text-stone-300">
+              Every home tells a story. NAKS designs rooflines, tree wraps, landscape accents, and seasonal displays that create wonder, pride, and unforgettable first impressions.
+            </p>
+            <a href="#Quote" className="gold-button mt-9 w-fit">
+              Explore Holiday Lighting
+            </a>
+          </div>
+        </div>
+
+        <div className="grid border-b border-champagne/15 px-5 py-5 sm:px-8 lg:grid-cols-3 lg:px-14">
+          {serviceTiles.map((tile) => (
+            <article key={tile.label} className="service-tile" style={{ backgroundImage: `url(${tile.image})` }}>
+              <div>
+                <p className="eyebrow">{tile.label}</p>
+                <h3>{tile.title}</h3>
+                <a href="#Quote">Learn More <ArrowRight size={15} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="bg-matte px-5 py-20 sm:px-8 lg:px-14">
@@ -557,30 +540,6 @@ export default function NaksExperience() {
         </div>
       </section>
 
-      <section id="Experience" className="bg-[#0b0b0a] px-5 py-24 sm:px-8 lg:px-14">
-        <div className="mx-auto max-w-7xl">
-          <p className="eyebrow">The Experience</p>
-          <h2 className="mt-5 max-w-4xl text-4xl font-medium text-warm sm:text-6xl">
-            A refined process for properties where details matter.
-          </h2>
-          <div className="mt-16 grid gap-4 lg:grid-cols-5">
-            {steps.map((step, index) => (
-              <motion.article
-                key={step}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="timeline-card"
-              >
-                <span>0{index + 1}</span>
-                <h3>{step}</h3>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="relative overflow-hidden bg-matte px-5 py-24 sm:px-8 lg:px-14">
         <div className="absolute inset-y-12 right-0 w-1/2 bg-[url('/naks/brand-card.jpg')] bg-cover bg-center opacity-25" />
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -604,7 +563,7 @@ export default function NaksExperience() {
         </div>
       </section>
 
-      <section className="bg-[#0d0d0b] px-5 py-24 sm:px-8 lg:px-14">
+      <section id="Areas" className="bg-[#0d0d0b] px-5 py-24 sm:px-8 lg:px-14">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <div>
             <p className="eyebrow">Service Areas</p>
@@ -657,8 +616,8 @@ export default function NaksExperience() {
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-stone-300">
             {navItems.map((item) => (
-              <a key={item} href={`#${item}`} className="hover:text-champagne">
-                {item}
+              <a key={item.label} href={item.href} className="hover:text-champagne">
+                {item.label}
               </a>
             ))}
           </div>
