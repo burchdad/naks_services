@@ -56,7 +56,7 @@ const jsonLd = {
       serviceType: "Interior and exterior window cleaning, hard water removal, skylights, and scheduled glass care",
       areaServed: "East Texas",
       description:
-        "Crystal-clear glass care for luxury residences, multi-story homes, storefronts, and commercial properties.",
+        "Interior, exterior, and exterior-only window cleaning programs for homes, multi-story properties, storefronts, and scheduled maintenance customers.",
     },
     {
       "@type": "Service",
@@ -76,7 +76,7 @@ const jsonLd = {
       serviceType: "Pressure washing, outdoor surface cleaning, patio cleaning, walkway cleaning, and exterior maintenance",
       areaServed: "East Texas",
       description:
-        "Exterior surface cleaning programs for patios, porches, walkways, driveways, and residential outdoor spaces.",
+        "Before-and-after exterior surface cleaning programs for patios, porches, walkways, driveways, and residential outdoor spaces.",
     },
     {
       "@type": "FAQPage",
@@ -111,7 +111,7 @@ const jsonLd = {
           name: "Does NAKS offer scheduled exterior maintenance?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. NAKS supports seasonal and recurring care programs for window care, window tinting support, gutter services, pressure washing, and exterior property maintenance.",
+            text: "Yes. NAKS supports seasonal and recurring care programs for window cleaning, window tinting support, gutter services, pressure washing, outdoor surface cleaning, and exterior property maintenance.",
           },
         },
       ],

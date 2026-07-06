@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | NAKS Property Services",
   },
   description:
-    "NAKS Property Services delivers luxury holiday lighting, glass care, window tinting, privacy glass tinting, gutter services, pressure washing, and commercial exterior maintenance for exceptional East Texas properties.",
+    "NAKS Property Services delivers holiday lighting, window cleaning, window tinting, privacy glass tinting, gutter services, pressure washing, and exterior cleaning for East Texas properties.",
   keywords: [
     "NAKS Property Services",
     "luxury holiday lighting East Texas",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: "NAKS Property Services",
     title: "NAKS Property Services | Elevating Exceptional Properties",
     description:
-      "Luxury exterior care, holiday lighting, glass care, and property maintenance for exceptional East Texas properties.",
+      "Holiday lighting, window cleaning, privacy glass tinting, pressure washing, gutter care, and exterior property services in East Texas.",
     url: "https://naksservices.com",
     images: [
       {
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NAKS Property Services | Luxury Exterior Care",
     description:
-      "White-glove holiday lighting, window care, window tinting, privacy glass tinting, and exterior property services across East Texas.",
+      "Holiday lighting, window cleaning, privacy glass tinting, pressure washing, gutter care, and exterior cleaning across East Texas.",
     images: ["/naks/wooded-estate-lighting.jpg"],
   },
   robots: {

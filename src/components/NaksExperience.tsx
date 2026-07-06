@@ -48,41 +48,41 @@ const services = [
   {
     label: "Holiday Lighting",
     kicker: "Flagship seasonal design",
-    title: "A complete holiday transformation, managed with precision.",
-    copy: "Estate lighting, commercial displays, tree wrapping, rooflines, garland, wreaths, consultation, installation, maintenance, removal, and organized storage.",
+    title: "Rooflines, trees, and landscape edges composed from every angle.",
+    copy: "The aerial installation shown here highlights the NAKS holiday lighting approach: clean roofline runs, balanced color, wrapped trees, defined walkways, design consultation, installation, maintenance, removal, and organized storage.",
     image: "/naks/drone-roofline-estate.jpg",
   },
   {
     label: "Window Care",
-    kicker: "Luxury glass care",
-    title: "Glass that makes architecture feel lighter.",
-    copy: "Interior and exterior glass care, hard water removal, skylights, multi-story residences, storefronts, and scheduled maintenance programs.",
+    kicker: "Window cleaning programs",
+    title: "Clear windows, recurring care, and offers homeowners can understand quickly.",
+    copy: "The campaign artwork reflects a practical NAKS promise: interior and exterior window cleaning, exterior-only maintenance, hard water removal, skylights, multi-story homes, storefronts, and scheduled glass care programs.",
     image: "/naks/window-cleaning-offer.jpg",
   },
   {
     label: "Window Tinting",
     kicker: "Privacy and comfort glass",
-    title: "Privacy glass tinting with a refined architectural finish.",
-    copy: "Residential and commercial window tinting, privacy glass tinting, glare reduction, heat control, UV protection, decorative films, and discreet storefront or office privacy solutions.",
+    title: "Window tinting and privacy glass, added under the same NAKS standard.",
+    copy: "The brand card represents the full NAKS glass division: residential and commercial window tinting, privacy glass tinting, glare reduction, heat control, UV protection, decorative films, and discreet storefront or office privacy solutions.",
     image: "/naks/logo.jpg",
   },
   {
-    label: "Gutter Care",
-    kicker: "Seasonal property protection",
-    title: "Quiet maintenance that protects the whole property.",
-    copy: "Gutter cleaning, downspout clearing, debris removal, gutter brightening, drainage inspection, and recurring seasonal care.",
+    label: "Exterior Cleaning",
+    kicker: "Outdoor surface care",
+    title: "Visible before-and-after cleaning for patios, walks, and exterior spaces.",
+    copy: "This before-and-after image supports pressure washing, patio cleaning, walkway cleaning, porch cleaning, exterior surface care, gutter cleaning, downspout clearing, drainage checks, and recurring seasonal maintenance.",
     image: "/naks/exterior-cleaning-before-after.jpg",
   },
 ];
 
 const portfolio: PortfolioItem[] = [
   {
-    title: "Wooded estate color wash",
+    title: "Wooded estate holiday lighting",
     category: "Holiday",
     image: "/naks/wooded-estate-lighting.jpg",
   },
   {
-    title: "Drone roofline composition",
+    title: "Aerial roofline and walkway lighting",
     category: "Estates",
     image: "/naks/drone-roofline-estate.jpg",
   },
@@ -102,17 +102,17 @@ const portfolio: PortfolioItem[] = [
     image: "/naks/tree-wrap-display.jpg",
   },
   {
-    title: "Exterior refresh before and after",
+    title: "Patio and walkway cleaning results",
     category: "Exterior",
     image: "/naks/exterior-cleaning-before-after.jpg",
   },
   {
-    title: "Window care campaign",
+    title: "Window cleaning giveaway campaign",
     category: "Glass",
     image: "/naks/window-cleaning-offer.jpg",
   },
   {
-    title: "Privacy glass-ready brand system",
+    title: "NAKS brand card and contact details",
     category: "Tinting",
     image: "/naks/brand-card.jpg",
   },
@@ -428,7 +428,7 @@ export default function NaksExperience() {
             Luxury Exterior Care, Designed to Be Remembered.
           </h1>
           <p className="reveal-line mt-7 max-w-2xl text-lg leading-8 text-stone-200 sm:text-xl">
-            From award-worthy holiday lighting to immaculate windows, privacy glass tinting, and professional property maintenance, NAKS helps exceptional properties look exceptional year-round.
+            From roofline holiday lighting and tree wraps to window cleaning, pressure washing, gutter care, and privacy glass tinting, NAKS helps East Texas properties look cared for year-round.
           </p>
           <div className="reveal-line mt-10 flex flex-col gap-4 sm:flex-row">
             <a href="#Quote" className="gold-button">
@@ -502,7 +502,7 @@ export default function NaksExperience() {
               "Interior and exterior window care",
               "Window tinting",
               "Privacy glass tinting",
-              "Gutter cleaning and brightening",
+              "Gutter cleaning and downspout clearing",
               "Pressure washing",
               "Outdoor surface cleaning",
               "Seasonal maintenance programs",
@@ -522,7 +522,7 @@ export default function NaksExperience() {
             <div>
               <p className="eyebrow">Portfolio</p>
               <h2 className="mt-5 max-w-3xl text-4xl font-medium text-warm sm:text-6xl">
-                A gallery of properties prepared for attention.
+                Real lighting installs, cleaning results, and NAKS campaign work.
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -587,10 +587,10 @@ export default function NaksExperience() {
           <div>
             <p className="eyebrow">Commercial Division</p>
             <h2 className="mt-5 text-4xl font-medium text-warm sm:text-6xl">
-              Scaled exterior care without losing the white-glove standard.
+              A local service brand built for homes, businesses, and communities.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-stone-300">
-              Office buildings, retail centers, churches, HOAs, medical facilities, industrial campuses, and municipal properties receive reliable scheduling, insured crews, privacy glass options, exterior cleaning programs, and consistent field communication.
+              The NAKS card shown here carries the clearest customer actions: call, text, or visit the site. Behind that are reliable crews for office buildings, retail centers, churches, HOAs, medical facilities, municipal properties, privacy glass projects, exterior cleaning, and seasonal lighting programs.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -632,9 +632,9 @@ export default function NaksExperience() {
       <section className="bg-matte px-5 py-24 sm:px-8 lg:px-14">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
           {[
-            ["The house looked like a private resort.", "A seasonal lighting plan that felt custom, organized, and effortless from install through removal."],
-            ["The glass changed the whole building.", "Clear panes, privacy tinting, and a more comfortable interior made the property feel newly finished."],
-            ["Professional from the first message.", "Scheduling was exact, the crew was careful, and the property looked composed when they left."],
+            ["The roofline looked intentional from the street.", "Clean runs, balanced color, and wrapped trees gave the home a finished holiday look."],
+            ["The offer was easy to understand.", "Window cleaning, exterior-only visits, and recurring care are presented clearly instead of buried in fine print."],
+            ["The before-and-after speaks for itself.", "Patios, walkways, porches, and exterior areas look refreshed without making the process complicated."],
           ].map(([quote, detail]) => (
             <article key={quote} className="testimonial-card">
               <Sparkles className="text-champagne" size={21} />
